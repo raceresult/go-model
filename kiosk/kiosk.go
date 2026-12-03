@@ -15,6 +15,8 @@ type Kiosk struct {
 	AcceptedTransponders int
 	IgnoreBibRanges      bool
 	AutoFinish           bool
+	IdleTimeout          int
+	Fullscreen           bool
 	CSS                  string
 	Title                string
 	Steps                []Step
@@ -35,12 +37,12 @@ type Step struct {
 }
 
 type AfterSave struct {
-	Type            string
-	Value           string
-	Destination     string
-	Filter          string
-	Printer         string
-	Flags           []string
+	Type        string
+	Value       string
+	Destination string
+	Filter      string
+	Printer     string
+	Flags       []string
 }
 
 type DisplayField struct {
@@ -64,4 +66,3 @@ type SearchField struct {
 	Hide     bool // legacy
 	Function string
 }
-

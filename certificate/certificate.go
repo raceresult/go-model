@@ -14,6 +14,7 @@ type Certificate struct {
 	PageFormat         PageFormat
 	PageHeight         int
 	PageWidth          int
+	PageTransparent    bool
 	SheetHeight        int
 	SheetWidth         int
 	MarginTop          int

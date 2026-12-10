@@ -721,6 +721,8 @@ type UserRight struct {
 	UserName string
 	UserPic  string
 	Rights   UserRights
+	Only2FA  bool
+	Expires  time.Time
 }
 
 // SimpleAPIItem represents one entry in the SimpleAPI table

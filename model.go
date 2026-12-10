@@ -717,12 +717,13 @@ func (q UserRights) Has(right string) bool {
 }
 
 type UserRight struct {
-	UserID   int
-	UserName string
-	UserPic  string
-	Rights   UserRights
-	Only2FA  bool
-	Expires  time.Time
+	UserID      int
+	UserName    string
+	UserPic     string
+	Rights      UserRights
+	Only2FA     bool
+	AllowAPIKey bool
+	Expires     time.Time
 }
 
 // SimpleAPIItem represents one entry in the SimpleAPI table

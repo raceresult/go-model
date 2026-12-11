@@ -717,6 +717,7 @@ func (q UserRights) Has(right string) bool {
 }
 
 type UserRight struct {
+	EventID     int
 	UserID      int
 	UserName    string
 	UserPic     string

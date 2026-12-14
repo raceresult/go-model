@@ -4,6 +4,13 @@ import (
 	"github.com/raceresult/go-model/datetime"
 )
 
+// Step.Type values
+const (
+	TypeSearch      = "search"
+	TypeEdit        = "edit"
+	TypeCertificate = "certificateset"
+)
+
 // Kiosk represents all settings of a kiosk
 type Kiosk struct {
 	Name                 string
@@ -30,10 +37,30 @@ type Step struct {
 	Title         string
 	Text          string
 	OnlyShowIf    string
-	SearchFields  []SearchField
 	DisplayFields []DisplayField
-	EditFields    []EditField
-	Settings      map[string]interface{}
+
+	// type specific settings
+	SearchStep
+	EditStep
+	CertificateSetStep
+
+	Settings map[string]interface{} // search step: Filter, Placeholder, AutoSel1
+}
+
+// SearchStep contains the settings of a search step
+type SearchStep struct {
+	SearchFields []SearchField `json:",omitempty"`
+}
+
+// EditStep contains the settings of an edit step
+type EditStep struct {
+	EditFields []EditField `json:",omitempty"`
+}
+
+// CertificateSetStep contains the settings of a certificate set step
+type CertificateSetStep struct {
+	CertificateSets   []CertificateSet `json:",omitempty"`
+	NoCertificateText string           `json:",omitempty"` // expression for the message if no certificate is available
 }
 
 type AfterSave struct {
@@ -59,6 +86,33 @@ type EditField struct {
 	ValidationRule string
 	ValidationMsg  string
 	EventTools     string
+}
+
+// CertificateSet.Mode values
+const (
+	ModeShowOnly  = ""
+	ModeShowPrint = "showprint"
+	ModePrintOnly = "print"
+)
+
+// CertificateSet.Printer values
+const (
+	PrinterDefault = ""
+	PrinterSelect  = "<Select>"
+)
+
+// print flags of AfterSave and CertificateSet
+const (
+	FlagNoAutoRotate = "NoAutoRotate"
+)
+
+type CertificateSet struct {
+	Name     string
+	Inactive bool
+	Contest  int // 0 = all contests
+	Mode     string
+	Printer  string
+	Flags    []string
 }
 
 type SearchField struct {

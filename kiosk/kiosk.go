@@ -103,7 +103,8 @@ const (
 
 // print flags of AfterSave and CertificateSet
 const (
-	FlagNoAutoRotate = "NoAutoRotate"
+	FlagNoAutoRotate  = "NoAutoRotate"
+	FlagPrintAllPages = "PrintAllPages"
 )
 
 type CertificateSet struct {

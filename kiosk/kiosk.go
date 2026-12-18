@@ -24,6 +24,7 @@ type Kiosk struct {
 	AutoFinish           bool
 	IdleTimeout          int
 	Fullscreen           bool
+	SearchScanDevice     bool
 	CSS                  string
 	Title                string
 	Steps                []Step
@@ -103,8 +104,7 @@ const (
 
 // print flags of AfterSave and CertificateSet
 const (
-	FlagNoAutoRotate  = "NoAutoRotate"
-	FlagPrintAllPages = "PrintAllPages"
+	FlagNoAutoRotate = "NoAutoRotate"
 )
 
 type CertificateSet struct {

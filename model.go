@@ -743,6 +743,7 @@ const (
 	WebHookTypeRawDataNew
 	WebHookTypeModJobID
 	WebHookTypeModJobIDSettings
+	WebHookTypeParticipantDeleted
 )
 
 type WebHook struct {
